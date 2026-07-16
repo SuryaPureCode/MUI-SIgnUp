@@ -1,38 +1,118 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Leaflet mapping layout variables and general styles */
+.map-app-container {
+  height: 100vh;
+  width: 100vw;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  overflow: hidden;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f7f9fc;
 }
 
-.App-link {
-  color: #61dafb;
+/* Ensure leaflet container fills its container correctly */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  font-family: inherit;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Custom Marker Styling & Pins */
+.custom-leaflet-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Pulse animation for current location drop-pin indicator */
+.user-location-pulse {
+  position: relative;
+}
+
+.user-location-pulse::after {
+  content: '';
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  top: -3px;
+  left: -3px;
+  border-radius: 50%;
+  border: 3px solid #1a73e8;
+  animation: gps-pulse 2s infinite ease-out;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+@keyframes gps-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
   }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Custom style for OSRM Route line */
+.route-line {
+  stroke-dasharray: 8, 8;
+  animation: route-flow 30s linear infinite;
+}
+
+@keyframes route-flow {
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: -100;
   }
+}
+
+/* Scrollbars styling for POI sidebar list */
+.custom-list-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-list-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+
+.custom-list-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.custom-list-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Custom design for Leaflet Popup */
+.custom-popup .leaflet-popup-content-wrapper {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.custom-popup .leaflet-popup-content {
+  margin: 0 !important;
+  width: 250px !important;
+}
+
+.custom-popup .leaflet-popup-close-button {
+  color: #fff !important;
+  background-color: rgba(0,0,0,0.5) !important;
+  border-radius: 50% !important;
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  top: 8px !important;
+  right: 8px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease;
+}
+
+.custom-popup .leaflet-popup-close-button:hover {
+  background-color: rgba(0,0,0,0.8) !important;
+  transform: scale(1.1);
 }
